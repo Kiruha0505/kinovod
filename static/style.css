@@ -1,0 +1,633 @@
+/* ------------------------------------------
+   Базовые переменные и сброс
+------------------------------------------ */
+:root {
+    --bg-dark: #0a0f1c;
+    --bg-card: rgba(31, 41, 55, 0.95);
+    --primary: #3b82f6;
+    --primary-glow: rgba(59, 130, 246, 0.4);
+    --success: #10b981;
+    --text-light: #f3f4f6;
+    --text-muted: #cbd5e1;
+    --border-color: #374151;
+    --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(145deg, #0a0f1c 0%, #0c1222 100%);
+    color: var(--text-light);
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    line-height: 1.5;
+    min-height: 100vh;
+}
+
+/* ------------------------------------------
+   Навбар (стекло + неоновая линия)
+------------------------------------------ */
+.navbar {
+    background: rgba(17, 24, 39, 0.95) !important;
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(59, 130, 246, 0.3);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    padding: 0.75rem 0;
+}
+
+.navbar-brand {
+    font-weight: 800;
+    background: linear-gradient(135deg, #fff, var(--primary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+    font-size: 1.5rem;
+    letter-spacing: -0.3px;
+}
+
+/* ------------------------------------------
+   Карточки фильмов (улучшенная читаемость)
+------------------------------------------ */
+.card {
+    background: var(--bg-card);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(55, 65, 81, 0.6);
+    border-radius: 24px;
+    overflow: hidden;
+    transition: var(--transition);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: var(--primary);
+    box-shadow: 0 20px 30px -12px rgba(59, 130, 246, 0.3);
+}
+
+.card-img-top {
+    height: 300px;
+    object-fit: cover;
+    width: 100%;
+    border-bottom: 2px solid rgba(59, 130, 246, 0.3);
+    transition: transform 0.4s ease;
+}
+
+.card:hover .card-img-top {
+    transform: scale(1.02);
+}
+
+.card-body {
+    padding: 1.25rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: white;  /* чёткий белый, без градиента */
+    letter-spacing: -0.2px;
+}
+
+.card-text {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    line-height: 1.4;
+}
+
+/* ------------------------------------------
+   Кнопки (чёткие, без излишних эффектов)
+------------------------------------------ */
+.btn-primary, .btn-success, .btn-secondary {
+    border-radius: 40px;
+    padding: 0.4rem 1rem;
+    font-weight: 600;
+    transition: var(--transition);
+    border: none;
+    font-size: 0.85rem;
+}
+
+.btn-primary {
+    background: linear-gradient(105deg, var(--primary), #2563eb);
+    box-shadow: 0 2px 6px var(--primary-glow);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(105deg, #2563eb, #1d4ed8);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px var(--primary-glow);
+}
+
+.btn-success {
+    background: linear-gradient(105deg, var(--success), #059669);
+}
+
+.btn-success:hover {
+    background: linear-gradient(105deg, #059669, #047857);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: #4b5563;
+}
+
+/* ------------------------------------------
+   Фильтры, поиск, выпадающие списки
+------------------------------------------ */
+#genre-filter, #sort-select, #search-input, .quick-rating {
+    background: rgba(31, 41, 55, 0.9);
+    color: white;
+    border: 1px solid var(--border-color);
+    border-radius: 40px;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+#genre-filter:hover, #sort-select:hover, #search-input:focus, .quick-rating:hover {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px var(--primary-glow);
+    outline: none;
+}
+
+/* ------------------------------------------
+   Заголовки (оставляем градиент только для h2, но читаемость повышаем)
+------------------------------------------ */
+h2, h3 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #fff, #a5b4fc);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 1rem;
+}
+
+/* ------------------------------------------
+   Статистика: таблица и диаграмма (улучшенная читаемость)
+------------------------------------------ */
+.stats-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.chart-box, .table-box {
+    flex: 1;
+    min-width: 280px;
+    background: rgba(31, 41, 55, 0.5);
+    border-radius: 24px;
+    padding: 1.5rem;
+    backdrop-filter: blur(4px);
+}
+
+.stats-table {
+    width: 100%;
+    color: var(--text-light);
+    border-collapse: collapse;
+}
+
+.stats-table th {
+    text-align: left;
+    padding: 12px 8px;
+    color: var(--primary);
+    font-weight: 600;
+    border-bottom: 2px solid var(--primary);
+}
+
+.stats-table td {
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.stats-table tr:hover td {
+    background-color: rgba(59, 130, 246, 0.1);
+}
+
+/* ------------------------------------------
+   Профиль – списки
+------------------------------------------ */
+.list-group-item {
+    background-color: rgba(31, 41, 55, 0.7);
+    backdrop-filter: blur(4px);
+    color: var(--text-light);
+    border-color: var(--border-color);
+    border-radius: 16px !important;
+    margin-bottom: 8px;
+    padding: 12px 16px;
+    transition: var(--transition);
+}
+
+.list-group-item:hover {
+    background-color: rgba(59, 130, 246, 0.2);
+    border-left: 3px solid var(--primary);
+}
+
+/* ------------------------------------------
+   Модальное окно
+------------------------------------------ */
+.modal-content {
+    background: rgba(31, 41, 55, 0.98);
+    backdrop-filter: blur(16px);
+    color: white;
+    border-radius: 28px;
+    border: 1px solid rgba(59, 130, 246, 0.4);
+}
+
+.modal-header {
+    border-bottom-color: var(--border-color);
+}
+
+/* ------------------------------------------
+   Плеер
+------------------------------------------ */
+.ratio-16x9 {
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 35px -10px black;
+    border: 1px solid rgba(59, 130, 246, 0.4);
+}
+
+/* ------------------------------------------
+   Футер
+------------------------------------------ */
+footer {
+    margin-top: 60px;
+    text-align: center;
+    color: var(--text-muted);
+    padding: 20px;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.85rem;
+}
+
+/* ------------------------------------------
+   Адаптивность
+------------------------------------------ */
+@media (max-width: 768px) {
+    .card-img-top {
+        height: 220px;
+    }
+    .btn-primary, .btn-success {
+        padding: 0.3rem 0.8rem;
+        font-size: 0.75rem;
+    }
+    h2 {
+        font-size: 1.5rem;
+    }
+    .stats-container {
+        flex-direction: column;
+        gap: 1rem;
+    }
+}
+
+/* ------------------------------------------
+   Анимация появления карточек
+------------------------------------------ */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card {
+    animation: fadeInUp 0.4s ease backwards;
+}
+
+.card:nth-child(1) { animation-delay: 0.05s; }
+.card:nth-child(2) { animation-delay: 0.10s; }
+.card:nth-child(3) { animation-delay: 0.15s; }
+.card:nth-child(4) { animation-delay: 0.20s; }
+
+/* Дополнительно: для быстрой оценки select */
+.quick-rating {
+    width: 80px;
+    background-color: #1f2937;
+}
+/* Стили для профиля — улучшенная читаемость */
+.card.bg-dark {
+    background: rgba(31, 41, 55, 0.9) !important;
+    border-radius: 20px;
+    transition: all 0.2s ease;
+}
+.card.bg-dark:hover {
+    background: rgba(31, 41, 55, 0.98) !important;
+    transform: translateY(-2px);
+}
+.form-control.bg-secondary.bg-opacity-25 {
+    background-color: rgba(75, 85, 99, 0.4) !important;
+    color: white !important;
+    border: 1px solid #4b5563;
+}
+.form-control:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px var(--primary-glow);
+    background-color: #1f2937;
+    color: white;
+}
+.list-group-item.bg-dark {
+    background-color: rgba(31, 41, 55, 0.7) !important;
+    margin-bottom: 6px;
+    border-radius: 12px;
+}
+/* Профиль: фикс сетки */
+#app .row {
+    display: flex;
+    flex-wrap: wrap;
+}
+#app .col-md-6 {
+    flex: 0 0 auto;
+    width: 50%;
+}
+@media (max-width: 768px) {
+    #app .col-md-6 {
+        width: 100%;
+    }
+}
+/* ========== ПРОФИЛЬ ========== */
+.profile-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+.profile-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    background: linear-gradient(135deg, #fff, #a5b4fc);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+.profile-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+.profile-left {
+    flex: 1;
+    min-width: 300px;
+}
+.profile-right {
+    flex: 2;
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+.avatar-card {
+    background: rgba(31, 41, 55, 0.8);
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    padding: 1.5rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+}
+.avatar-icon {
+    margin-bottom: 1rem;
+}
+.user-email {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: white;
+    word-break: break-all;
+}
+.user-stats {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: #9ca3af;
+}
+.user-stats span {
+    background: rgba(0,0,0,0.3);
+    padding: 0.25rem 0.75rem;
+    border-radius: 30px;
+}
+.settings-card {
+    background: rgba(31, 41, 55, 0.8);
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    padding: 1.5rem;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+}
+.settings-card h4 {
+    margin-bottom: 1rem;
+    color: var(--primary);
+}
+.setting-item {
+    margin-bottom: 1.5rem;
+}
+.setting-item label {
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+    display: block;
+    color: #cbd5e1;
+}
+.setting-item .form-control {
+    background: #1f2937;
+    border: 1px solid #374151;
+    color: white;
+    border-radius: 12px;
+    padding: 0.6rem 1rem;
+}
+.setting-item .form-control:focus {
+    border-color: var(--primary);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(59,130,246,0.3);
+}
+.history-card, .ratings-card {
+    background: rgba(31, 41, 55, 0.8);
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    padding: 1.5rem;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+}
+.history-card h4, .ratings-card h4 {
+    margin-bottom: 1rem;
+    color: #eef4ff;
+    border-left: 4px solid var(--primary);
+    padding-left: 0.75rem;
+}
+.scrollable-list {
+    max-height: 280px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+.list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #374151;
+    color: #eef4ff;
+}
+.list-item:last-child {
+    border-bottom: none;
+}
+.date {
+    font-size: 0.8rem;
+    color: #9ca3af;
+}
+.rating-item .rating-value {
+    font-weight: 600;
+    color: #fbbf24;
+}
+.empty-message {
+    text-align: center;
+    color: #9ca3af;
+    padding: 2rem;
+}
+@media (max-width: 768px) {
+    .profile-grid {
+        flex-direction: column;
+    }
+    .user-stats {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+}
+/* Улучшение видимости текста на странице статистики */
+#app h2, #app p.text-muted {
+    color: #ffffff !important;
+    background: none !important;
+    -webkit-background-clip: unset !important;
+    background-clip: unset !important;
+    text-shadow: 0 0 4px rgba(0,0,0,0.5);
+}
+#app p.text-muted {
+    color: #cbd5e1 !important;
+    font-size: 1rem;
+}
+.stats-container .stats-table th,
+.stats-container .stats-table td {
+    color: #f3f4f6;
+}
+/* Стиль поля поиска */
+#search-input {
+    background-color: #1f2937;
+    border: 1px solid #4b5563;
+    border-radius: 40px;
+    padding: 0.5rem 1rem;
+    color: white;
+    transition: all 0.2s;
+}
+#search-input::placeholder {
+    color: #9ca3af;
+    font-size: 0.9rem;
+}
+#search-input:focus {
+    border-color: var(--primary);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(59,130,246,0.3);
+}
+/* Расширенные фильтры */
+#year-min, #year-max, #duration-min, #duration-max, #rating-min {
+    background-color: #1f2937;
+    border: 1px solid #4b5563;
+    color: white;
+    border-radius: 40px;
+    padding: 0.5rem 1rem;
+}
+#year-min:focus, #year-max:focus, #duration-min:focus, #duration-max:focus, #rating-min:focus {
+    border-color: var(--primary);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(59,130,246,0.3);
+}
+
+/* Улучшение видимости расширенных фильтров */
+#year-min, #year-max, #duration-min, #duration-max, #rating-min {
+    background-color: #1f2937;
+    border: 1px solid #6b7280;
+    color: white;
+    border-radius: 12px;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.9rem;
+}
+
+#year-min:focus, #year-max:focus, #duration-min:focus, #duration-max:focus, #rating-min:focus {
+    border-color: var(--primary);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(59,130,246,0.3);
+}
+
+/* Делаем подписи ярче */
+.form-label.text-muted {
+    color: #cbd5e1 !important;
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+    display: block;
+}
+
+/* Контейнер расширенных фильтров – добавим чёткую границу и отступы */
+.row.mb-4.p-3.rounded-3 {
+    border: 1px solid rgba(59,130,246,0.2);
+    background: rgba(17, 24, 39, 0.8) !important;
+    border-radius: 20px;
+    margin-top: 0.5rem;
+}
+
+/* Поля ввода в расширенных фильтрах */
+.bg-dark {
+    background-color: #1f2937 !important;
+}
+.border-secondary {
+    border-color: #4b5563 !important;
+}
+#year-min, #year-max, #duration-min, #duration-max, #rating-min {
+    border-radius: 40px;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+}
+#year-min:focus, #year-max:focus, #duration-min:focus, #duration-max:focus, #rating-min:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(59,130,246,0.3);
+    outline: none;
+}
+.form-label.text-light {
+    color: #e2e8f0 !important;
+    font-weight: 500;
+}
+
+/* Улучшение видимости placeholder и текста в полях расширенных фильтров */
+#year-min, #year-max, #duration-min, #duration-max, #rating-min {
+    background-color: #1f2937;
+    border: 1px solid #6b7280;
+    color: white !important;
+    border-radius: 40px;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+}
+
+/* Делаем placeholder видимым (светло-серый, почти белый) */
+#year-min::placeholder, #year-max::placeholder,
+#duration-min::placeholder, #duration-max::placeholder,
+#rating-min::placeholder {
+    color: #e2e8f0 !important;
+    opacity: 1;
+}
+
+/* При фокусе — подсветка */
+#year-min:focus, #year-max:focus,
+#duration-min:focus, #duration-max:focus,
+#rating-min:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(59,130,246,0.3);
+    outline: none;
+}
